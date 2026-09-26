@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { home } from "@/content/home";
 import { tagline } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { SplitReveal } from "@/components/motion/Reveal";
 import { CoreStage } from "@/components/three/CoreStage";
-import { createDrive } from "@/components/three/CoreScene";
+import { createDrive } from "@/components/three/drive";
 
 const tone = { blue: "text-electric-blue", white: "text-soft-white", amber: "text-amber-gold" } as const;
 
@@ -19,7 +19,7 @@ const tone = { blue: "text-electric-blue", white: "text-soft-white", amber: "tex
  */
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
-  const drive = useMemo(createDrive, []);
+  const [drive] = useState(createDrive);
 
   useGSAP(
     () => {

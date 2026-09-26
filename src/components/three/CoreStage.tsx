@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { CoreDrive } from "./CoreScene";
+import type { CoreDrive } from "./drive";
 
 const CoreScene = dynamic(() => import("./CoreScene"), { ssr: false });
 

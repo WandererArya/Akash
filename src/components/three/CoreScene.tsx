@@ -6,14 +6,7 @@ import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { readBrandColors } from "./brand";
 
-/**
- * Shared, mutable drive values written by GSAP/ScrollTrigger outside React.
- *  - fly:    0 → 1 camera travels from orbit, through the core's centre
- *  - settle: 0 → 1 rings align into one plane and come to rest ("finished product")
- *  - pointer: normalised cursor position (-1..1)
- */
-export type CoreDrive = { fly: number; settle: number; pointer: { x: number; y: number } };
-export const createDrive = (): CoreDrive => ({ fly: 0, settle: 0, pointer: { x: 0, y: 0 } });
+import type { CoreDrive } from "./drive";
 
 const damp = THREE.MathUtils.damp;
 
@@ -69,16 +62,15 @@ function Flow({ color, count = 700 }: { color: string; count?: number }) {
 }
 
 function Core({ drive, idle }: { drive: CoreDrive; idle: boolean }) {
-  const c = useMemo(readBrandColors, []);
+  const c = useMemo(() => readBrandColors(), []);
   const root = useRef<THREE.Group>(null);
   const outer = useRef<THREE.Group>(null);
   const middle = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Group>(null);
   const heart = useRef<THREE.Mesh>(null);
   const spin = useRef({ o: 0.4, m: 1.1, i: 2.2, h: 0 });
-  const { camera } = useThree();
-
   useFrame((state, dt) => {
+    const { camera } = state;
     const d = Math.min(dt, 1 / 30);
     const s = drive.settle;
     const live = 1 - s; // motion energy — reaches 0 when the product is "finished"
@@ -196,7 +188,7 @@ export default function CoreScene({
   onReady?: () => void;
   className?: string;
 }) {
-  const c = useMemo(readBrandColors, []);
+  const c = useMemo(() => readBrandColors(), []);
   return (
     <div className={className} aria-hidden="true">
       <Canvas

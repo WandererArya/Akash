@@ -2,7 +2,8 @@
 
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import CoreScene, { createDrive } from "@/components/three/CoreScene";
+import CoreScene from "@/components/three/CoreScene";
+import { createDrive } from "@/components/three/drive";
 
 export function CoreRender() {
   const params = useSearchParams();

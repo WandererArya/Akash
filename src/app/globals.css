@@ -317,3 +317,119 @@ html.lenis body {
   border-color: var(--color-amber-gold);
   background: color-mix(in oklab, var(--color-amber-gold) 14%, transparent);
 }
+
+/* Problem → solution selector */
+.selector-line > span {
+  scale: 0 1;
+  transition: scale 0.8s var(--ease-out-expo);
+}
+.selector-dest {
+  color: var(--color-soft-white);
+  transition: color 0.5s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .selector-row:hover .selector-line > span,
+  .selector-row:focus-visible .selector-line > span {
+    scale: 1 1;
+  }
+  .selector-row:hover .selector-dest,
+  .selector-row:focus-visible .selector-dest {
+    color: var(--color-amber-gold);
+  }
+}
+@media (hover: none) {
+  .selector-line > span {
+    scale: 1 1;
+  }
+}
+
+.loop-step {
+  transition: opacity 0.6s, border-color 0.6s, color 0.6s;
+}
+.loop-step[data-lit="false"] {
+  opacity: 0.45;
+}
+.loop-step[data-lit="true"] {
+  border-color: var(--color-amber-gold);
+}
+
+/* FAQ disclosure */
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-icon {
+  transition: rotate 0.5s var(--ease-out-expo);
+}
+.faq[open] .faq-icon {
+  rotate: 45deg;
+}
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.5s var(--ease-out-expo), content-visibility 0.5s allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+}
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* Legal prose */
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  color: var(--color-muted-gray);
+}
+.legal h2 {
+  margin-top: 2rem;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--color-soft-white);
+}
+.legal strong {
+  color: var(--color-soft-white);
+  font-weight: 600;
+}
+.legal ul,
+.legal ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal ol {
+  list-style: decimal;
+}
+.legal a {
+  color: var(--color-soft-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal hr {
+  border-color: var(--line-soft);
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.legal th,
+.legal td {
+  border: 1px solid var(--line-soft);
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.legal th {
+  color: var(--color-soft-white);
+  background: var(--surface-glass);
+}

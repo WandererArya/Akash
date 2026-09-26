@@ -11,9 +11,8 @@ const jobs = [
   ["solution-lead-generation", "hf_20260926_090119_b6f84e6f-2f7b-4c6d-85fd-d7a919aec9b6.png", 1400],
   ["texture-glass", "hf_20260926_090119_5df92718-2098-46dd-8d3e-d90809ab311b.png", 2400],
   ["og-background", "hf_20260926_090119_bc189414-ffc9-48fb-8b21-939ee470e18b.png", 2400],
-  // Filled in once the resubmitted jobs finish:
-  ["solution-digital-transformation", process.env.JOB_DT, 1400],
-  ["texture-metal", process.env.JOB_METAL, 2400],
+  ["solution-digital-transformation", "hf_20260926_090246_429ce3cb-2b13-4652-a516-7bcfb0c5758c.png", 1400],
+  ["texture-metal", "hf_20260926_090247_9462569d-71ba-4ec1-b552-00e41cda0818.png", 2400],
 ];
 
 for (const [name, file, width] of jobs) {

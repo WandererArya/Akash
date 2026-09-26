@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
 import { SplitReveal } from "@/components/motion/Reveal";
 import { CoreStage } from "@/components/three/CoreStage";
-import { createDrive } from "@/components/three/CoreScene";
+import { createDrive } from "@/components/three/drive";
 
 type Cta = { label: string; href: string };
 
@@ -29,7 +29,7 @@ export function FinalCta({
   core?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const drive = useMemo(createDrive, []);
+  const [drive] = useState(createDrive);
 
   useGSAP(
     () => {

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   // Taken from the Home hero copy; dedicated meta descriptions were not supplied.
   description: "AI-driven digital growth for businesses ready to move forward.",
-  openGraph: { type: "website", siteName: "AxonVortex", images: ["/og.jpg"] },
+  openGraph: { type: "website", siteName: "AxonVortex" },
   twitter: { card: "summary_large_image" },
 };
 
