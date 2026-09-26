@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { SplitReveal } from "@/components/motion/Reveal";
 
-export function SectionLabel({ index, children }: { index?: string; children: React.ReactNode }) {
+export const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+export function SectionLabel({ index, children }: { index?: string; children?: React.ReactNode }) {
   return (
     <p className="label flex items-center gap-3">
       {index && <span className="text-soft-white">{index}</span>}
       <span aria-hidden="true" className="h-px w-8 bg-[var(--line-strong)]" />
-      <span>{children}</span>
+      {children && <span>{children}</span>}
     </p>
   );
 }
@@ -19,7 +25,9 @@ export function SectionHeading({
   as = "h2",
   className = "",
   align = "left",
+  id,
 }: {
+  id?: string;
   label?: string;
   index?: string;
   title: string;
@@ -32,8 +40,8 @@ export function SectionHeading({
   const center = align === "center";
   return (
     <header className={`flex flex-col gap-6 ${center ? "items-center text-center mx-auto" : ""} max-w-3xl ${className}`}>
-      {label && <SectionLabel index={index}>{label}</SectionLabel>}
-      <SplitReveal as={as} className={`${as === "h1" ? "text-h1" : "text-h2"} font-semibold text-balance`}>
+      {(label || index) && <SectionLabel index={index}>{label}</SectionLabel>}
+      <SplitReveal as={as} id={id ?? slug(title)} className={`${as === "h1" ? "text-h1" : "text-h2"} font-semibold text-balance`}>
         {title}
       </SplitReveal>
       {paras.map((p) => (

@@ -15,7 +15,7 @@ export function SplitReveal<T extends ElementType = "p">({
   immediate = false,
   ...props
 }: Polymorphic<T> & { delay?: number; immediate?: boolean }) {
-  const Tag = (as ?? "p") as ElementType;
+  const Tag = (as ?? "p") as unknown as "div";
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -48,7 +48,7 @@ export function SplitReveal<T extends ElementType = "p">({
     { scope: ref },
   );
 
-  return <Tag ref={ref} data-reveal-pending="" {...props} />;
+  return <Tag ref={ref as never} data-reveal-pending="" {...(props as object)} />;
 }
 
 /**
@@ -60,7 +60,7 @@ export function Reveal<T extends ElementType = "div">({
   y = 28,
   ...props
 }: Polymorphic<T> & { stagger?: number; y?: number }) {
-  const Tag = (as ?? "div") as ElementType;
+  const Tag = (as ?? "div") as unknown as "div";
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -86,5 +86,5 @@ export function Reveal<T extends ElementType = "div">({
     { scope: ref },
   );
 
-  return <Tag ref={ref} data-reveal-pending="" {...props} />;
+  return <Tag ref={ref as never} data-reveal-pending="" {...(props as object)} />;
 }
