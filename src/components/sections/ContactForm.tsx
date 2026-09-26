@@ -1,7 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { contactPage, leadMagnets } from "@/content/authority";
 import { Button } from "@/components/ui/Button";
 import { Placeholder } from "@/components/ui/primitives";
@@ -19,8 +18,14 @@ const field =
 
 export function ContactForm() {
   const { form } = contactPage;
-  const params = useSearchParams();
-  const topicKey = params.get("topic") ?? "";
+  // Read ?topic= without useSearchParams so the form is statically rendered
+  // (no Suspense bailout → no layout shift when it hydrates).
+  const search = useSyncExternalStore(
+    () => () => {},
+    () => window.location.search,
+    () => "",
+  );
+  const topicKey = new URLSearchParams(search).get("topic") ?? "";
   const topic = topics[topicKey];
   const [status, setStatus] = useState<Status>({ state: "idle" });
 

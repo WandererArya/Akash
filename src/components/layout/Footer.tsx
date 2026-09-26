@@ -12,7 +12,7 @@ export function Footer() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-5">
             <Wordmark />
-            <p className="text-h3 font-semibold">
+            <p className="text-h2 font-semibold">
               {tagline.parts.map((p) => (
                 <span key={p.text} className={tone[p.tone]}>
                   {p.text}{" "}

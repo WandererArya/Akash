@@ -74,13 +74,13 @@ export function PinnedTrack({
       <div className="container-av section-y flex flex-col gap-14 md:py-24">
         {heading}
         <div className="relative">
-          <span aria-hidden="true" className="absolute inset-x-0 top-[1.1rem] hidden h-px bg-[var(--line-soft)] md:block">
+          <span aria-hidden="true" className="absolute inset-x-0 top-[1.1rem] hidden h-px bg-[var(--line-soft)] group-data-[pinned=true]/track:block">
             <span data-progress className="absolute inset-0 origin-left bg-gradient-to-r from-electric-blue to-amber-gold" />
           </span>
-          <ol data-track className="relative flex flex-col gap-4 md:flex-row md:gap-6 md:overflow-visible">
+          <ol data-track className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-3 group-data-[pinned=true]/track:flex group-data-[pinned=true]/track:flex-row group-data-[pinned=true]/track:gap-6">
             {steps.map((s, i) => (
-              <li key={s.title} data-stage data-active="true" className="relative flex flex-col gap-5 md:w-[24rem] md:shrink-0 md:pt-12">
-                <span aria-hidden="true" className="stage-dot absolute left-0 top-3 hidden size-3 rounded-full bg-muted-gray transition-all duration-700 md:block" />
+              <li key={s.title} data-stage data-active="true" className="relative flex flex-col gap-5 group-data-[pinned=true]/track:w-[24rem] group-data-[pinned=true]/track:shrink-0 group-data-[pinned=true]/track:pt-12">
+                <span aria-hidden="true" className="stage-dot absolute left-0 top-3 hidden size-3 rounded-full bg-muted-gray transition-all duration-700 group-data-[pinned=true]/track:block" />
                 <div className="glass flex h-full flex-col gap-4 p-7">
                   <span className="text-h2 font-semibold text-muted-gray">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="text-h3 font-semibold">{s.title}</h3>

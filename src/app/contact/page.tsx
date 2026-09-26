@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { contactPage } from "@/content/authority";
 import { tagline } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
@@ -25,9 +24,7 @@ export default function ContactPage() {
 
       <section className="container-av grid gap-16 pb-[var(--section-y)] lg:grid-cols-[1.4fr_1fr]">
         <div className="glass p-6 md:p-10">
-          <Suspense>
-            <ContactForm />
-          </Suspense>
+          <ContactForm />
         </div>
         <aside aria-labelledby={slug(notReady.title)} className="flex flex-col gap-8 lg:sticky lg:top-32 lg:self-start">
           <h2 id={slug(notReady.title)} className="text-h2 font-semibold">
@@ -57,7 +54,7 @@ export default function ContactPage() {
         <SplitReveal as="p" className="max-w-4xl text-h1 font-semibold text-balance">
           {closing.title}
         </SplitReveal>
-        <p className="text-h3 font-semibold">
+        <p className="text-h2 font-semibold">
           AxonVortex —{" "}
           {tagline.parts.map((p) => (
             <span key={p.text} className={tone[p.tone]}>

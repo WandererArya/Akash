@@ -42,7 +42,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SmoothScroll>
           <Header />
-          <main id="main">{children}</main>
+          {/* overflow-x: clip — scattered "loose parts" start off-grid and must never
+              widen the page (clip on <main> keeps sticky/pinning working and,
+              unlike on <body>, is not propagated to the viewport). */}
+          <main id="main" className="overflow-x-clip">
+            {children}
+          </main>
           <Footer />
         </SmoothScroll>
         <Cursor />

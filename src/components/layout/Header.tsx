@@ -102,7 +102,7 @@ export function Header() {
               hidden={!megaOpen}
               className="absolute left-1/2 top-full w-[min(64rem,90vw)] -translate-x-1/2 pt-5"
             >
-              <div className="glass grid grid-cols-5 gap-6 p-7">
+              <div className="glass grid grid-cols-5 gap-6 !bg-[color-mix(in_oklab,var(--color-void)_96%,var(--color-glass-navy))] p-7">
                 {solutionsNav.map((s) => (
                   <div key={s.href} className="flex flex-col gap-3">
                     <Link href={s.href} className="link-underline self-start text-sm font-semibold text-soft-white" data-cursor="hover">
@@ -146,9 +146,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href={contactHref} className="hidden !px-5 !py-2.5 !text-sm sm:inline-flex">
-            Contact
-          </Button>
+          <span className="hidden sm:block">
+            <Button href={contactHref} className="!px-5 !py-2.5 !text-sm">
+              Contact
+            </Button>
+          </span>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--line-strong)] lg:hidden"

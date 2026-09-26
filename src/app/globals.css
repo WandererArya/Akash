@@ -195,6 +195,13 @@ html.lenis body {
     animation: av-failsafe 0s 2.5s forwards;
   }
 }
+/* Above-the-fold text on phones paints immediately (it is the LCP). */
+@media (max-width: 767px) {
+  html.js [data-reveal-pending="immediate"] {
+    opacity: 1;
+    animation: none;
+  }
+}
 @keyframes av-failsafe {
   to {
     opacity: 1;
